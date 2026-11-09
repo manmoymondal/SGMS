@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import courseRoutes from "./routes/course.routes.js";
 import teacherRoutes from "./routes/teacher.routes.js";
+import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 
@@ -25,6 +26,7 @@ app.get("/", (req, res) => {
 // API routes
 app.use("/api/courses", courseRoutes);
 app.use("/api/teachers", teacherRoutes);
+app.use("/api/auth", authRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

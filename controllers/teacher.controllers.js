@@ -2,8 +2,9 @@ import {
   createTeacher as createTeacherService,
   getAllTeachers as getAllTeachersService,
   getTeacherById as getTeacherByIdService,
-  getAssignedCourses as getAssignedCoursesService,
+  getAllTeachersWithCourses as getAllTeachersWithCoursesService,
   getTeacherByUserId as getTeacherByUserIdService,
+  getAssignedCourses as getAssignedCoursesService,
 } from "../services/teacher.services.js";
 
 /---Create Teacher---/
@@ -114,35 +115,31 @@ export const getAssignedCourses = async (req, res) => {
   try {
     const { role, userId } = req.user;
 
-    let teacherId;
+    let data;
 
     if (role === "ADMIN") {
-      // Admin must specify which teacher's courses to view
-      teacherId = Number(req.query.teacherId);
+      // Admin can see all teachers and their assigned courses
+      data = await getAllTeachersWithCoursesService();
+    } 
 
-      if (!Number.isInteger(teacherId) || teacherId <= 0) {
-        return res.status(400).json({
-          success: false,
-          message: "A valid teacherId is required",
-        });
-      }
-    } else if (role === "TEACHER") {
+    else if (role === "TEACHER") {
       // Find the Teacher profile linked to the logged-in User
       const teacher = await getTeacherByUserIdService(userId);
 
-      teacherId = teacher.id;
-    } else {
+      // Retrieve only that teacher's assigned courses
+      data = await getAssignedCoursesService(teacher.id);
+    } 
+
+    else {
       return res.status(403).json({
         success: false,
         message: "Access denied",
       });
     }
 
-    const courses = await getAssignedCoursesService(teacherId);
-
     return res.status(200).json({
       success: true,
-      data: courses,
+      data,
     });
 
   } catch (error) {

@@ -164,3 +164,44 @@ export const getTeacherByUserId = async (userId) => {
 
   return teacher;
 };
+
+
+
+/---Get All Teacher When Admin---/
+
+
+export const getAllTeachersWithCourses = async () => {
+  const teachers = await prisma.teacher.findMany({
+    select: {
+      id: true,
+      name: true,
+      user: {
+        select: {
+          email: true,
+        },
+      },
+      courses: {
+        select: {
+          course: {
+            select: {
+              id: true,
+              courseCode: true,
+              courseName: true,
+              credits: true,
+              semester: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  return teachers.map((teacher) => ({
+    teacherId: teacher.id,
+    name: teacher.name,
+    email: teacher.user.email,
+    courses: teacher.courses.map(
+      (assignment) => assignment.course
+    ),
+  }));
+};
