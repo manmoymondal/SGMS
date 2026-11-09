@@ -2,6 +2,7 @@
 import express from "express";
 import cors from "cors";
 import courseRoutes from "./routes/course.routes.js";
+import teacherRoutes from "./routes/teacher.routes.js";
 
 const app = express();
 
@@ -10,6 +11,11 @@ const PORT = 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use((req, res, next) => {
+  console.log("Content-Type:", req.headers["content-type"]);
+  console.log("Request body:", req.body);
+  next();
+});
 
 // Home route
 app.get("/", (req, res) => {
@@ -18,6 +24,7 @@ app.get("/", (req, res) => {
 
 // API routes
 app.use("/api/courses", courseRoutes);
+app.use("/api/teachers", teacherRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
