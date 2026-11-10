@@ -26,7 +26,7 @@ const fileFilter = (req, file, cb) => {
   cb(null, true);
 };
 
-export const uploadStudentCSV = multer({
+export const uploadCSV = multer({
   storage,
   fileFilter,
   limits: {

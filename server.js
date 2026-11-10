@@ -6,6 +6,7 @@ import teacherRoutes from "./routes/teacher.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import studentRoutes from "./routes/student.routes.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
+import marksRoutes from "./routes/marks.routes.js";
 
 const app = express();
 
@@ -30,6 +31,7 @@ app.use("/api/courses", courseRoutes);
 app.use("/api/teachers", teacherRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/students", studentRoutes);
+app.use("/api/marks", marksRoutes);
 app.use(errorHandler);
 
 

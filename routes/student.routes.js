@@ -2,7 +2,7 @@
 import express from "express";
 import { authenticateUser } from "../middlewares/auth.middleware.js";
 import { authorizeRoles } from "../middlewares/role.middleware.js";
-import { uploadStudentCSV } from "../middlewares/upload.middleware.js";
+import { uploadCSV } from "../middlewares/upload.middleware.js";
 import {
   uploadStudents,
   getAllStudents,
@@ -15,7 +15,7 @@ router.post(
   "/upload",
   authenticateUser,
   authorizeRoles("ADMIN"),
-  uploadStudentCSV,
+  uploadCSV,
   uploadStudents
 );
 
