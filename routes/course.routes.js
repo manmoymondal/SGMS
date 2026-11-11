@@ -30,7 +30,10 @@ import {
   createCourse,
   updateCourse,
   assignTeacher,
+  uploadCourses,
 } from "../controllers/course.controllers.js";
+
+import { uploadCSV } from "../middlewares/upload.middleware.js";
 
 import { authenticateUser } from "../middlewares/auth.middleware.js";
 import { authorizeRoles } from "../middlewares/role.middleware.js";
@@ -45,6 +48,14 @@ router.get(
   authenticateUser,
   authorizeRoles("ADMIN"),
   getCourses
+);
+
+router.post(
+  "/upload",
+  authenticateUser,
+  authorizeRoles("ADMIN"),
+  uploadCSV,
+  uploadCourses
 );
 
 router.get(

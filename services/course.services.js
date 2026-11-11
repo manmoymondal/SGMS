@@ -123,3 +123,135 @@ export const assignTeacher = async (courseId, teacherId) => {
 
   return assignment;
 };
+
+// Upload courses through CSV
+export const uploadCourses = async (rows) => {
+  // 1. Check whether the CSV contains data
+  if (!rows || rows.length === 0) {
+    const error = new Error("CSV file is empty");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // 2. Validate CSV headers
+  const expectedHeaders = [
+    "course_code",
+    "course_name",
+    "credits",
+    "semester",
+  ];
+
+  const actualHeaders = Object.keys(rows[0]);
+
+  const hasCorrectHeaders =
+    actualHeaders.length === expectedHeaders.length &&
+    expectedHeaders.every((header) => actualHeaders.includes(header));
+
+  if (!hasCorrectHeaders) {
+    const error = new Error(
+      "Invalid CSV headers. Expected: course_code, course_name, credits, semester"
+    );
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // 3. Validate every row
+  const errors = [];
+  const courses = [];
+  const seenCourseCodes = new Set();
+
+  rows.forEach((row, index) => {
+    const lineNumber = index + 2;
+
+    const courseCode = row.course_code?.trim();
+    const courseName = row.course_name?.trim();
+    const creditsValue = row.credits?.trim();
+    const semesterValue = row.semester?.trim();
+
+    if (!courseCode || !courseName || !creditsValue || !semesterValue) {
+      errors.push(`Line ${lineNumber}: All fields are required`);
+      return;
+    }
+
+    if (!/^\d+$/.test(creditsValue) || Number(creditsValue) <= 0) {
+      errors.push(`Line ${lineNumber}: Credits must be a positive integer`);
+      return;
+    }
+
+    if (
+      !/^[1-8]$/.test(semesterValue)
+    ) {
+      errors.push(`Line ${lineNumber}: Semester must be between 1 and 8`);
+      return;
+    }
+
+    const normalizedCode = courseCode.toUpperCase();
+
+    if (seenCourseCodes.has(normalizedCode)) {
+      errors.push(
+        `Line ${lineNumber}: Duplicate course code ${courseCode} in CSV`
+      );
+      return;
+    }
+
+    seenCourseCodes.add(normalizedCode);
+
+    courses.push({
+      courseCode,
+      courseName,
+      credits: Number(creditsValue),
+      semester: Number(semesterValue),
+    });
+  });
+
+  // 4. Stop if any row is invalid
+  if (errors.length > 0) {
+    const error = new Error(errors.join("; "));
+    error.statusCode = 400;
+    throw error;
+  }
+
+  // 5. Check whether any course codes already exist in the database
+  const existingCourses = await prisma.course.findMany({
+    where: {
+      courseCode: {
+        in: courses.map((course) => course.courseCode),
+        mode: "insensitive",
+      },
+    },
+    select: {
+      courseCode: true,
+    },
+  });
+
+  if (existingCourses.length > 0) {
+    const duplicateCodes = existingCourses
+      .map((course) => course.courseCode)
+      .join(", ");
+
+    const error = new Error(
+      `These course codes already exist: ${duplicateCodes}`
+    );
+    error.statusCode = 409;
+    throw error;
+  }
+
+  // 6. Insert all courses atomically
+  try {
+    return await prisma.$transaction(async (tx) => {
+      return await tx.course.createMany({
+        data: courses,
+      });
+    });
+  } catch (error) {
+    if (error.code === "P2002") {
+      const duplicateError = new Error(
+        "One or more course codes already exist"
+      );
+      duplicateError.statusCode = 409;
+      throw duplicateError;
+    }
+
+    throw error;
+  }
+};

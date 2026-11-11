@@ -3,9 +3,12 @@ import {
   getCourseById as getCourseByIdService,
   createCourse as createCourseService,
   updateCourse as updateCourseService,
-  assignTeacher as assignTeacherService
+  assignTeacher as assignTeacherService,
+  uploadCourses as uploadCoursesService,
 } from "../services/course.services.js";
 
+import { parseCSV } from "../utils/csvParser.js";
+import { unlink } from "fs/promises";
 
 export const getCourses = async (req, res) => {
   try {
@@ -248,5 +251,47 @@ export const assignTeacher = async (req, res) => {
       success: false,
       message: "Failed to assign teacher",
     });
+  }
+};
+
+// Upload courses through CSV
+export const uploadCourses = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please upload a CSV file",
+      });
+    }
+
+    const rows = await parseCSV(req.file.path);
+
+    const result = await uploadCoursesService(rows);
+
+    return res.status(201).json({
+      success: true,
+      message: "Courses uploaded successfully",
+      data: result,
+    });
+
+  } catch (error) {
+    if (error.statusCode === 400 || error.statusCode === 409) {
+      return res.status(error.statusCode).json({
+        success: false,
+        message: error.message,
+      });
+    }
+
+    console.error("Course CSV upload error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to upload courses",
+    });
+
+  } finally {
+    if (req.file?.path) {
+      await unlink(req.file.path).catch(() => {});
+    }
   }
 };

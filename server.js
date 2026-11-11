@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import courseRoutes from "./routes/course.routes.js";
@@ -20,6 +19,8 @@ app.use((req, res, next) => {
   console.log("Request body:", req.body);
   next();
 });
+
+app.use(express.static("frontend"));
 
 // Home route
 app.get("/", (req, res) => {

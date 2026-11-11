@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGMS | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark">S</div>
+                <div>
+                    <h2>SGMS</h2>
+                    <span>Administration</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">Overview</a>
+                <a href="#courses" class="nav-link">Courses</a>
+                <a href="#teachers" class="nav-link">Teachers</a>
+                <a href="#students" class="nav-link">Students</a>
+                <a href="#assignments" class="nav-link">Assignments</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                Sign out
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage your academic institution.</p>
+                </div>
+
+                <div class="user-info">
+                    <span id="adminName">Administrator</span>
+                    <span class="role-badge">ADMIN</span>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>Welcome back, Administrator</h2>
+                <p>Here's an overview of your academic system.</p>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Students</span>
+                    <h2 id="studentCount">—</h2>
+                    <p>Registered students</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Teachers</span>
+                    <h2 id="teacherCount">—</h2>
+                    <p>Faculty members</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Courses</span>
+                    <h2 id="courseCount">—</h2>
+                    <p>Available courses</p>
+                </div>
+
+            </section>
+
+            
+<!-- COURSE MANAGEMENT -->
+<section class="content-section" id="courses">
+
+  <div class="section-heading section-heading-row">
+    <div>
+      <h2>Course Management</h2>
+      <p>Upload and manage academic courses.</p>
+    </div>
+
+    <button class="primary-button" id="showCourseUpload">
+      + Upload Courses
+    </button>
+  </div>
+
+  <!-- CSV UPLOAD PANEL -->
+  <div class="form-panel hidden" id="courseUploadPanel">
+
+    <h3>Upload Courses via CSV</h3>
+
+    <form id="courseUploadForm">
+
+      <div class="form-group">
+        <label for="courseCSV">Select CSV File</label>
+        <input
+          type="file"
+          id="courseCSV"
+          accept=".csv,text/csv"
+          required
+        />
+      </div>
+
+      <p id="courseUploadMessage" class="form-message"></p>
+
+      <div class="form-actions">
+        <button type="button" class="secondary-button" id="cancelCourseUpload">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-button" id="uploadCourseButton">
+          Upload CSV
+        </button>
+      </div>
+
+    </form>
+
+    <p class="csv-hint">
+      Required columns: course_code, course_name, credits, semester
+    </p>
+
+  </div>
+
+  <!-- COURSES TABLE -->
+  <div class="table-container">
+
+    <table class="data-table">
+
+      <thead>
+        <tr>
+          <th>Course Code</th>
+          <th>Course Name</th>
+          <th>Credits</th>
+          <th>Semester</th>
+        </tr>
+      </thead>
+
+      <tbody id="coursesTableBody">
+        <tr>
+          <td colspan="4">Loading courses...</td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+
+            <section class="content-section" id="teachers">
+                <div class="section-heading">
+                    <div>
+                        <h2>Teacher Management</h2>
+                        <p>Create and manage teacher accounts.</p>
+                    </div>
+                </div>
+
+                <div class="placeholder-panel">
+                    Teacher management interface will appear here.
+                </div>
+            </section>
+
+            <section class="content-section" id="students">
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Management</h2>
+                        <p>Upload and manage student records.</p>
+                    </div>
+                </div>
+
+                <!-- STUDENT MANAGEMENT -->
+<section class="content-section" id="students">
+
+    <div class="section-heading section-heading-row">
+        <div>
+            <h2>Student Management</h2>
+            <p>Upload and manage student records.</p>
+        </div>
+
+        <button class="primary-button" id="showStudentUpload">
+            + Upload Students
+        </button>
+    </div>
+
+    <!-- CSV UPLOAD PANEL -->
+    <div class="form-panel hidden" id="studentUploadPanel">
+
+        <h3>Upload Students via CSV</h3>
+
+        <form id="studentUploadForm">
+
+            <div class="form-group">
+                <label for="studentCSV">Select CSV File</label>
+
+                <input
+                    type="file"
+                    id="studentCSV"
+                    accept=".csv,text/csv"
+                    required
+                />
+            </div>
+
+            <p id="studentUploadMessage" class="form-message"></p>
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelStudentUpload"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                    id="uploadStudentButton"
+                >
+                    Upload CSV
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="csv-hint">
+            Required columns: roll_no, name, department, semester
+        </p>
+
+    </div>
+
+    <!-- STUDENTS TABLE -->
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Current Semester</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentsTableBody">
+                <tr>
+                    <td colspan="4">Loading students...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+            </section>
+
+            <section class="content-section" id="assignments">
+                <div class="section-heading">
+                    <div>
+                        <h2>Teacher Assignments</h2>
+                        <p>Assign teachers to courses.</p>
+                    </div>
+                </div>
+
+                <div class="placeholder-panel">
+                    Teacher assignment interface will appear here.
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/admin.js"></script>
+
+</body>
+</html>
