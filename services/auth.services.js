@@ -44,7 +44,7 @@ export const loginUser = async ({ email, password }) => {
 };
 
 
-/---Resgister Student---/
+// Register Student
 
 
 export const registerStudent = async ({ name, email, password, rollNo }) => {

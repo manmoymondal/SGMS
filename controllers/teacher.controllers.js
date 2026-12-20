@@ -7,7 +7,7 @@ import {
   getAssignedCourses as getAssignedCoursesService,
 } from "../services/teacher.services.js";
 
-/---Create Teacher---/
+// Create Teacher
 
 export const createTeacher = async (req, res) => {
   try {
@@ -51,7 +51,7 @@ export const createTeacher = async (req, res) => {
 };
 
 
-/----View All Teachers----/
+// View All Teachers
 
 export const getAllTeachers = async (req, res) => {
   try {
@@ -72,7 +72,7 @@ export const getAllTeachers = async (req, res) => {
 };
 
 
-/---View Teacher By ID---/
+// View Teacher By ID
 
 export const getTeacherById = async (req, res) => {
   try {
@@ -109,7 +109,7 @@ export const getTeacherById = async (req, res) => {
 };
 
 
-/---See Assigned Courses Of Teacher----/ 
+// See Assigned Courses Of Teacher
 
 export const getAssignedCourses = async (req, res) => {
   try {

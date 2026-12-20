@@ -43,7 +43,7 @@ export const loginUser = async (req, res) => {
 };
 
 
-/---Resgister Student---/
+// Register Student
 
 export const registerStudent = async (req, res) => {
   try {

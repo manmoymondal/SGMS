@@ -170,11 +170,11 @@ export const uploadStudents = async (filePath) => {
     // Forward any other database error
     throw error;
   }
-  
 
+  return result;
 };
 
-/----/
+//
 
 export const getAllStudents = async () => {
   const students = await prisma.student.findMany({
@@ -194,7 +194,7 @@ export const getAllStudents = async () => {
   return students;
 };
 
-/----/
+//
 
 
 export const getStudentProfile = async (userId) => {

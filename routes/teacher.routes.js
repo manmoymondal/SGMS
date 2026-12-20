@@ -47,19 +47,19 @@ router.get(
   getAllTeachers
 );
 
-router.get(
-  "/:id",
-  authenticateUser,
-  authorizeRoles("ADMIN"),
-  getTeacherById
-);
-
-// Admin and Teacher
+// Admin and Teacher (must be registered before "/:id")
 router.get(
   "/courses",
   authenticateUser,
   authorizeRoles("ADMIN", "TEACHER"),
   getAssignedCourses
+);
+
+router.get(
+  "/:id",
+  authenticateUser,
+  authorizeRoles("ADMIN"),
+  getTeacherById
 );
 
 export default router;

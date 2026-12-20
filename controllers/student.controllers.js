@@ -42,7 +42,7 @@ export const uploadStudents = async (req, res) => {
 };
 
 
-/---/
+// Get all students
 
 export const getAllStudents = async (req, res) => {
   try {
@@ -64,7 +64,7 @@ export const getAllStudents = async (req, res) => {
 };
 
 
-/-----/
+//
 
 
 export const getMyStudentProfile = async (req, res) => {

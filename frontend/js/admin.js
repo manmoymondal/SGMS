@@ -188,8 +188,139 @@ courseUploadForm.addEventListener("submit", async (event) => {
 
 
 // ===================================
+// STUDENT MANAGEMENT
+// ===================================
+
+const studentsTableBody = document.getElementById("studentsTableBody");
+
+// Load all students
+const loadStudents = async () => {
+    try {
+        studentsTableBody.innerHTML =
+            '<tr><td colspan="4">Loading students...</td></tr>';
+
+        const response = await apiRequest("/students");
+
+        studentsTableBody.innerHTML = "";
+
+        if (!response.data || response.data.length === 0) {
+            studentsTableBody.innerHTML =
+                '<tr><td colspan="4">No students found.</td></tr>';
+            return;
+        }
+
+        response.data.forEach((student) => {
+            const row = document.createElement("tr");
+
+            const values = [
+                student.rollNo,
+                student.name,
+                student.department,
+                student.currentSemester,
+            ];
+
+            values.forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            studentsTableBody.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Student loading error:", error);
+
+        studentsTableBody.innerHTML =
+            '<tr><td colspan="4">Failed to load students.</td></tr>';
+    }
+};
+
+
+// ===================================
+// STUDENT CSV UPLOAD
+// ===================================
+
+const showStudentUpload = document.getElementById("showStudentUpload");
+const studentUploadPanel = document.getElementById("studentUploadPanel");
+const studentUploadForm = document.getElementById("studentUploadForm");
+const cancelStudentUpload = document.getElementById("cancelStudentUpload");
+const studentUploadMessage = document.getElementById("studentUploadMessage");
+const uploadStudentButton = document.getElementById("uploadStudentButton");
+const studentCSV = document.getElementById("studentCSV");
+
+
+// Open CSV upload panel
+showStudentUpload.addEventListener("click", () => {
+    studentUploadPanel.classList.remove("hidden");
+
+    studentUploadMessage.textContent = "";
+    studentUploadMessage.className = "form-message";
+});
+
+
+// Close CSV upload panel
+cancelStudentUpload.addEventListener("click", () => {
+    studentUploadPanel.classList.add("hidden");
+
+    studentUploadForm.reset();
+
+    studentUploadMessage.textContent = "";
+    studentUploadMessage.className = "form-message";
+});
+
+
+// Submit CSV upload
+studentUploadForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!studentCSV.files.length) {
+        studentUploadMessage.textContent = "Please select a CSV file.";
+        studentUploadMessage.className = "form-message error";
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("file", studentCSV.files[0]);
+
+    uploadStudentButton.disabled = true;
+    uploadStudentButton.textContent = "Uploading...";
+
+    try {
+        const response = await apiRequest("/students/upload", {
+            method: "POST",
+            body: formData,
+        });
+
+        studentUploadMessage.textContent =
+            `${response.message}. ${response.data.count} students uploaded successfully.`;
+
+        studentUploadMessage.className = "form-message success";
+
+        studentUploadForm.reset();
+
+        // Refresh students table and dashboard statistics
+        await loadStudents();
+        await loadDashboardStats();
+
+    } catch (error) {
+        console.error("Student upload error:", error);
+
+        studentUploadMessage.textContent = error.message;
+        studentUploadMessage.className = "form-message error";
+
+    } finally {
+        uploadStudentButton.disabled = false;
+        uploadStudentButton.textContent = "Upload CSV";
+    }
+});
+
+
+// ===================================
 // INITIAL DASHBOARD LOAD
 // ===================================
 
 loadDashboardStats();
 loadCourses();
+loadStudents();

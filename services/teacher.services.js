@@ -1,7 +1,7 @@
 import { prisma } from "../config/db.js";
 import bcrypt from "bcryptjs";
 
-/---Create Teacher---/
+// Create Teacher
 
 export const createTeacher = async ({ name, email, password }) => {
   // Check whether email already exists
@@ -53,7 +53,7 @@ export const createTeacher = async ({ name, email, password }) => {
 };
 
 
-/----View All Teachers----/
+// View All Teachers
 
 export const getAllTeachers = async () => {
   const teachers = await prisma.teacher.findMany({
@@ -75,7 +75,7 @@ export const getAllTeachers = async () => {
   }));
 };
 
-/---View Teacher By ID---/
+// View Teacher By ID
 
 export const getTeacherById = async (id) => {
   const teacher = await prisma.teacher.findUnique({
@@ -106,7 +106,7 @@ export const getTeacherById = async (id) => {
   };
 };
 
-/---See Assigned Courses Of Teacher----/
+// See Assigned Courses Of Teacher
 
 export const getAssignedCourses = async (teacherId) => {
   // 1. Check whether the teacher exists
@@ -167,7 +167,7 @@ export const getTeacherByUserId = async (userId) => {
 
 
 
-/---Get All Teacher When Admin---/
+// Get All Teachers With Courses (Admin)
 
 
 export const getAllTeachersWithCourses = async () => {
