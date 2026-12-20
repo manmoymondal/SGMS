@@ -8,6 +8,7 @@ import {
   getAllStudents,
   getMyStudentProfile,
 } from "../controllers/student.controllers.js";
+import { getMyMarks } from "../controllers/marks.controllers.js";
 
 const router = express.Router();
 
@@ -24,6 +25,13 @@ router.get(
   authenticateUser,
   authorizeRoles("ADMIN"),
   getAllStudents
+);
+
+router.get(
+  "/me/marks",
+  authenticateUser,
+  authorizeRoles("STUDENT"),
+  getMyMarks
 );
 
 router.get(

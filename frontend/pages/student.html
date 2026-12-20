@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGMS | Student Portal</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark">S</div>
+                <div>
+                    <h2>SGMS</h2>
+                    <span>Student Portal</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#marks" class="nav-link">My Marks</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                Sign out
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p>View your profile and academic results.</p>
+                </div>
+
+                <div class="user-info">
+                    <span id="studentName">Student</span>
+                    <span class="role-badge">STUDENT</span>
+                </div>
+            </header>
+
+            <section class="welcome-section" id="overview">
+                <h2 id="welcomeHeading">Welcome back</h2>
+                <p>Here is your academic overview.</p>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Roll Number</span>
+                    <h2 id="rollNo">—</h2>
+                    <p>Your registered roll number</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Department</span>
+                    <h2 id="department">—</h2>
+                    <p>Current department</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Current Semester</span>
+                    <h2 id="semester">—</h2>
+                    <p>Active semester</p>
+                </div>
+
+            </section>
+
+            <section class="content-section" id="marks">
+                <div class="section-heading section-heading-row">
+                    <div>
+                        <h2>My Marks</h2>
+                        <p>Marks you have received across all courses.</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Credits</th>
+                                <th>Semester</th>
+                                <th>Marks</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="marksTableBody">
+                            <tr>
+                                <td colspan="5">Loading marks...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+
+</body>
+</html>

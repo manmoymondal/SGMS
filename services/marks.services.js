@@ -282,6 +282,55 @@ export const getCourseMarks = async ({ userId, courseId }) => {
 
 
 
+export const getMyMarks = async ({ userId }) => {
+  // 1. Find the student profile linked to the logged-in user
+  const student = await prisma.student.findUnique({
+    where: {
+      userId,
+    },
+    select: {
+      id: true,
+      marks: {
+        select: {
+          marks: true,
+          course: {
+            select: {
+              id: true,
+              courseCode: true,
+              courseName: true,
+              credits: true,
+              semester: true,
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!student) {
+    const error = new Error("Student profile not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  // 2. Flatten course details into each mark record
+  return student.marks
+    .map((record) => ({
+      courseId: record.course.id,
+      courseCode: record.course.courseCode,
+      courseName: record.course.courseName,
+      credits: record.course.credits,
+      semester: record.course.semester,
+      marks: Number(record.marks),
+    }))
+    .sort(
+      (a, b) =>
+        a.semester - b.semester ||
+        a.courseCode.localeCompare(b.courseCode)
+    );
+};
+
+
 export const getStudentCourseMarks = async ({
   userId,
   courseId,
