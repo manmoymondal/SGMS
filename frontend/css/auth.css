@@ -137,6 +137,34 @@
     font-size: 13px;
 }
 
+.success-message {
+    min-height: 18px;
+    margin-top: 4px;
+    color: #7fd18c;
+    font-size: 13px;
+}
+
+.auth-switch {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.auth-switch-button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 13px;
+    padding: 0;
+    margin-left: 4px;
+}
+
+.auth-switch-button:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
 .auth-footer {
     border-top: 1px solid var(--border);
     margin-top: 28px;

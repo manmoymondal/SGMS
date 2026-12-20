@@ -155,17 +155,91 @@
 </section>
 
 
+            <!-- TEACHER MANAGEMENT -->
             <section class="content-section" id="teachers">
-                <div class="section-heading">
+
+                <div class="section-heading section-heading-row">
                     <div>
                         <h2>Teacher Management</h2>
                         <p>Create and manage teacher accounts.</p>
                     </div>
+
+                    <button class="primary-button" id="showTeacherCreate">
+                        + Create Teacher
+                    </button>
                 </div>
 
-                <div class="placeholder-panel">
-                    Teacher management interface will appear here.
+                <!-- CREATE TEACHER PANEL -->
+                <div class="form-panel hidden" id="teacherCreatePanel">
+
+                    <h3>Create Teacher Account</h3>
+
+                    <form id="teacherCreateForm">
+
+                        <div class="form-group">
+                            <label for="teacherName">Full Name</label>
+                            <input
+                                type="text"
+                                id="teacherName"
+                                placeholder="e.g. Dr. A. Sharma"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="teacherEmail"
+                                placeholder="teacher@example.com"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teacherPassword">Temporary Password</label>
+                            <input
+                                type="password"
+                                id="teacherPassword"
+                                placeholder="Set an initial password"
+                                required
+                            />
+                        </div>
+
+                        <p id="teacherCreateMessage" class="form-message"></p>
+
+                        <div class="form-actions">
+                            <button type="button" class="secondary-button" id="cancelTeacherCreate">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-button" id="createTeacherButton">
+                                Create Teacher
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
+
+                <!-- TEACHERS TABLE -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="teachersTableBody">
+                            <tr>
+                                <td colspan="3">Loading teachers...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
             </section>
 
             <!-- STUDENT MANAGEMENT -->
@@ -256,6 +330,7 @@
 
 </section>
 
+            <!-- TEACHER ASSIGNMENTS -->
             <section class="content-section" id="assignments">
                 <div class="section-heading">
                     <div>
@@ -264,9 +339,54 @@
                     </div>
                 </div>
 
-                <div class="placeholder-panel">
-                    Teacher assignment interface will appear here.
+                <div class="form-panel">
+                    <h3>Assign a Teacher to a Course</h3>
+
+                    <form id="assignTeacherForm">
+
+                        <div class="form-group">
+                            <label for="assignTeacherSelect">Teacher</label>
+                            <select id="assignTeacherSelect" required>
+                                <option value="">Select a teacher</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assignCourseSelect">Course</label>
+                            <select id="assignCourseSelect" required>
+                                <option value="">Select a course</option>
+                            </select>
+                        </div>
+
+                        <p id="assignTeacherMessage" class="form-message"></p>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-button" id="assignTeacherButton">
+                                Assign Teacher
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Teacher</th>
+                                <th>Email</th>
+                                <th>Assigned Courses</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="assignmentsTableBody">
+                            <tr>
+                                <td colspan="3">Loading assignments...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
             </section>
 
         </main>
